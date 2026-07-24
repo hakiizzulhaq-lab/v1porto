@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M. IZZUL HAQ R. - Personal Portfolio & CMS</title>
+    
+    <!-- Library Eksternal -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'elegant-blue': '#0A192F',
+                        'accent-blue': '#2563EB',
+                        'soft-white': '#F8FAFC'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5 { font-family: 'Poppins', sans-serif; }
+        
+        /* Glassmorphism */
+        .glass { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .light-glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(16px); border: 1px solid rgba(0, 0, 0, 0.05); }
+        .dark .glass { background: rgba(10, 25, 47, 0.6); }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #2563EB; border-radius: 10px; }
+
+        /* Animasi Scroll Reveal */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Progress Bar Skill */
+        .skill-bar { width: 0%; transition: width 1.5s ease-in-out; }
+    </style>
+</head>
+<body class="bg-soft-white dark:bg-elegant-blue text-gray-800 dark:text-soft-white transition-colors duration-500">
+
+    <!-- ====== LOADING SCREEN ====== -->
+    <div id="loader" class="fixed inset-0 bg-elegant-blue z-[100] flex flex-col items-center justify-center">
+        <div class="w-16 h-16 border-4 border-accent-blue border-t-transparent rounded-full animate-spin mb-4"></div>
+        <p class="text-accent-blue font-poppins text-xl tracking-widest">LOADING...</p>
+    </div>
+
+    <!-- ====== SCROLL PROGRESS BAR ====== -->
+    <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-accent-blue z-50" style="width: 0%"></div>
+
+    <!-- ====== NAVBAR ====== -->
+    <nav class="fixed top-0 w-full z-40 glass py-4 px-6 md:px-12 flex justify-between items-center">
+        <h1 class="font-poppins text-xl font-bold text-accent-blue" id="navBrand">M. IZZUL HAQ R.</h1>
+        <div class="hidden md:flex gap-8 text-sm font-medium">
+            <a href="#home" class="hover:text-accent-blue transition-colors">Home</a>
+            <a href="#about" class="hover:text-accent-blue transition-colors">Tentang</a>
+            <a href="#skills" class="hover:text-accent-blue transition-colors">Skill</a>
+            <a href="#projects" class="hover:text-accent-blue transition-colors">Proyek</a>
+            <a href="#contact" class="hover:text-accent-blue transition-colors">Kontak</a>
+        </div>
+        <div class="flex items-center gap-3">
+            <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-500/20 transition-colors">
+                <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-yellow-400"></i>
+                <i data-lucide="moon" class="w-5 h-5 block dark:hidden text-gray-700"></i>
+            </button>
+            <button onclick="toggleAdminLogin(true)" class="text-xs px-4 py-2 bg-accent-blue text-white rounded-lg font-medium hover:bg-blue-700 transition flex items-center gap-2 shadow-lg shadow-accent-blue/30">
+                <i data-lucide="lock" class="w-4 h-4"></i> Panel Kontrol
+            </button>
+        </div>
+    </nav>
+
+    <!-- ====== KONTEN PUBLIK ====== -->
+    <main id="publicContent">
+        
+        <!-- HERO SECTION -->
+        <section id="home" class="min-h-screen flex flex-col items-center justify-center text-center px-4 relative overflow-hidden pt-20">
+            <div class="absolute inset-0 z-0 opacity-40 bg-[radial-gradient(circle_at_50%_50%,_rgba(37,99,235,0.2),_transparent_70%)]"></div>
+            <div class="z-10 flex flex-col items-center gap-6">
+                <div id="heroImgWrapper" class="w-44 h-44 rounded-full overflow-hidden border-4 border-accent-blue/50 shadow-2xl shadow-accent-blue/20 p-1 bg-gradient-to-b from-accent-blue/20 to-transparent">
+                    <img id="heroImg" src="https://via.placeholder.com/150" alt="Profile" class="w-full h-full object-cover rounded-full">
+                </div>
+                <h1 class="text-4xl md:text-7xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-accent-blue dark:from-white dark:to-accent-blue" id="heroName">M. IZZUL HAQ R.</h1>
+                <p class="text-lg md:text-2xl font-light text-accent-blue" id="heroSubtitle">Welcome to My Personal Portfolio</p>
+                <p class="max-w-xl text-gray-600 dark:text-gray-300" id="heroDesc">Web Developer & UI/UX Enthusiast</p>
+                <div class="mt-4 flex gap-4 flex-wrap justify-center">
+                    <a href="#about" class="px-6 py-3 bg-accent-blue text-white rounded-full font-medium hover:bg-blue-700 transition shadow-lg hover:shadow-accent-blue/50 hover:-translate-y-1">Tentang Saya</a>
+                    <a href="#contact" class="px-6 py-3 border border-accent-blue text-accent-blue rounded-full font-medium hover:bg-accent-blue hover:text-white transition hover:-translate-y-1">Hubungi Saya</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="py-24 px-6 md:px-12 max-w-6xl mx-auto">
+            <div class="reveal text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-accent-blue">Tentang Saya</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10 items-start">
+                <div class="reveal glass p-4 rounded-2xl shadow-xl">
+                    <img id="aboutImg" src="https://via.placeholder.com/400x400" class="rounded-xl w-full object-cover h-80">
+                </div>
+                <div class="reveal md:col-span-2 space-y-6">
+                    <p id="aboutDesc" class="text-gray-600 dark:text-gray-300 leading-relaxed text-justify">Deskripsi lengkap tentang saya belum diatur. Silakan login ke Panel Kontrol untuk mengubah teks ini.</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass p-4 rounded-xl flex items-center gap-3"><i data-lucide="briefcase" class="w-5 h-5 text-accent-blue"></i> <div><p class="text-xs text-gray-400">Pekerjaan</p><p class="font-medium" id="aboutJob">Web Developer</p></div></div>
+                        <div class="glass p-4 rounded-xl flex items-center gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-accent-blue"></i> <div><p class="text-xs text-gray-400">Alamat</p><p class="font-medium" id="aboutAddress">Indonesia</p></div></div>
+                        <div class="glass p-4 rounded-xl flex items-center gap-3"><i data-lucide="mail" class="w-5 h-5 text-accent-blue"></i> <div><p class="text-xs text-gray-400">Email</p><p class="font-medium truncate" id="aboutEmail">izzul@haq.com</p></div></div>
+                        <div class="glass p-4 rounded-xl flex items-center gap-3"><i data-lucide="phone" class="w-5 h-5 text-accent-blue"></i> <div><p class="text-xs text-gray-400">Telepon</p><p class="font-medium" id="aboutPhone">+62 123 4567</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="py-24 px-6 md:px-12 bg-gray-50 dark:bg-[#0c1c34]">
+            <div class="max-w-4xl mx-auto">
+                <div class="reveal text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-accent-blue">My Skills</h2>
+                </div>
+                <div id="skillsContainer" class="grid md:grid-cols-2 gap-x-12 gap-y-6"></div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="py-24 px-6 md:px-12 max-w-6xl mx-auto">
+            <div class="reveal text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-accent-blue">Projects</h2>
+            </div>
+            <div id="projectsContainer" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="py-24 px-6 md:px-12 bg-gray-50 dark:bg-[#0c1c34]">
+            <div class="max-w-5xl mx-auto">
+                <div class="reveal text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-accent-blue">Hubungi Saya</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <form id="contactForm" class="reveal glass p-8 rounded-2xl space-y-4 shadow-xl">
+                        <input type="text" id="cName" placeholder="Nama Lengkap" required class="w-full p-3 rounded-lg bg-transparent border border-gray-300 dark:border-gray-600 focus:outline-none focus:border-accent-blue transition">
+                        <input type="email" id="cEmail" placeholder="Email Aktif" required class="w-full p-3 rounded-lg bg-transparent border border-gray-300 dark:border-gray-600 focus:outline-none focus:border-accent-blue transition">
+                        <textarea id="cMsg" placeholder="Pesan Anda..." rows="5" required class="w-full p-3 rounded-lg bg-transparent border border-gray-300 dark:border-gray-600 focus:outline-none focus:border-accent-blue transition"></textarea>
+                        <button type="submit" class="w-full p-3 bg-accent-blue text-white rounded-lg font-medium hover:bg-blue-700 transition shadow-lg shadow-accent-blue/30">Kirim Pesan</button>
+                    </form>
+                    <div class="reveal flex flex-col gap-4 justify-center">
+                        <h3 class="text-xl font-bold mb-2">Mari Terhubung!</h3>
+                        <div id="socialLinks" class="flex flex-col gap-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-8 text-center border-t border-gray-200 dark:border-gray-800">
+            <p id="footerText" class="text-sm text-gray-500">© 2026 M. IZZUL HAQ R. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <!-- ====== MODAL LOGIN ADMIN ====== -->
+    <div id="loginModal" class="fixed inset-0 bg-black/80 z-[60] hidden items-center justify-center backdrop-blur-sm">
+        <div class="glass p-8 rounded-2xl w-96 relative shadow-2xl border border-accent-blue/30">
+            <button onclick="toggleAdminLogin(false)" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i data-lucide="x"></i></button>
+            <h2 class="text-2xl font-bold mb-6 text-accent-blue text-center">Panel Kontrol Admin</h2>
+            <form onsubmit="login(event)">
+                <input type="password" id="passInput" placeholder="Masukkan Password" class="w-full p-3 mb-3 rounded-lg bg-transparent border border-gray-300 dark:border-gray-600 focus:outline-none focus:border-accent-blue" required>
+                <p id="errLogin" class="text-red-500 text-sm mb-3 hidden">Password salah! (Hint: admin123)</p>
+                <button type="submit" class="w-full p-3 bg-accent-blue text-white rounded-lg font-medium hover:bg-blue-700 transition">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ====== DASHBOARD ADMIN (FULLSCREEN) ====== -->
+    <div id="adminPanel" class="fixed inset-0 bg-soft-white dark:bg-elegant-blue z-[70] hidden overflow-y-auto">
+        <div class="flex flex-col md:flex-row min-h-screen">
+            <!-- Sidebar -->
+            <aside class="w-full md:w-64 bg-gray-100 dark:bg-[#081324] p-6 flex flex-col justify-between border-r border-gray-200 dark:border-gray-800">
+                <div>
+                    <h2 class="text-xl font-bold text-accent-blue mb-8 flex items-center gap-2"><i data-lucide="layout-dashboard"></i> Dashboard</h2>
+                    <nav class="space-y-2 flex flex-col">
+                        <button onclick="switchTab('profile')" class="admin-tab text-left px-4 py-3 rounded-lg hover:bg-accent-blue hover:text-white transition flex items-center gap-2 text-sm font-medium"><i data-lucide="user"></i> Profil & Hero</button>
+                        <button onclick="switchTab('skills')" class="admin-tab text-left px-4 py-3 rounded-lg hover:bg-accent-blue hover:text-white transition flex items-center gap-2 text-sm font-medium"><i data-lucide="bar-chart-2"></i> Skills</button>
+                        <button onclick="switchTab('projects')" class="admin-tab text-left px-4 py-3 rounded-lg hover:bg-accent-blue hover:text-white transition flex items-center gap-2 text-sm font-medium"><i data-lucide="folder"></i> Proyek</button>
+                        <button onclick="switchTab('socials')" class="admin-tab text-left px-4 py-3 rounded-lg hover:bg-accent-blue hover:text-white transition flex items-center gap-2 text-sm font-medium"><i data-lucide="share-2"></i> Sosial Media</button>
+                        <button onclick="switchTab('messages')" class="admin-tab text-left px-4 py-3 rounded-lg hover:bg-accent-blue hover:text-white transition flex items-center gap-2 text-sm font-medium"><i data-lucide="inbox"></i> Pesan Masuk</button>
+                        <button onclick="switchTab('settings')" class="admin-tab text-left px-4 py-3 rounded-lg hover:bg-accent-blue hover:text-white transition flex items-center gap-2 text-sm font-medium"><i data-lucide="settings"></i> Pengaturan</button>
+                    </nav>
+                </div>
+                <button onclick="logout()" class="mt-8 px-4 py-3 bg-red-500/10 text-red-500 rounded-lg hover:bg-red-500 hover:text-white transition flex items-center gap-2 justify-center font-medium text-sm"><i data-lucide="log-out"></i> Keluar</button>
+            </aside>
+
+            <!-- Main Content Admin -->
+            <main class="flex-1 p-8 overflow-y-auto">
+                
+                <!-- Tab: Profil -->
+                <section id="tab-profile" class="admin-content hidden">
+                    <h2 class="text-2xl font-bold mb-6">Edit Konten Halaman Utama</h2>
+                    <div class="glass p-6 rounded-2xl space-y-4 max-w-3xl shadow-xl">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm mb-1 text-gray-400">Foto Hero (URL)</label>
+                                <input type="text" id="inp_heroImg" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue" placeholder="Masukkan URL Gambar">
+                                <img id="prev_heroImg" src="https://via.placeholder.com/150" class="w-32 h-32 object-cover rounded-full mt-3 mx-auto border-2 border-accent-blue">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-1 text-gray-400">Foto About (URL)</label>
+                                <input type="text" id="inp_aboutImg" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue" placeholder="Masukkan URL Gambar">
+                                <img id="prev_aboutImg" src="https://via.placeholder.com/400x400" class="w-32 h-32 object-cover rounded-xl mt-3 mx-auto border-2 border-accent-blue">
+                            </div>
+                        </div>
+                        <div class="border-t border-gray-700 my-4"></div>
+                        <div>
+                            <label class="block text-sm mb-1 text-gray-400">Nama Besar (Hero)</label>
+                            <input type="text" id="inp_name" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-1 text-gray-400">Subtitle</label>
+                            <input type="text" id="inp_subtitle" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-1 text-gray-400">Deskripsi Singkat</label>
+                            <textarea id="inp_desc" rows="2" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label class="block text-sm mb-1 text-gray-400">Pekerjaan</label><input type="text" id="inp_job" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue"></div>
+                            <div><label class="block text-sm mb-1 text-gray-400">Alamat</label><input type="text" id="inp_address" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue"></div>
+                            <div><label class="block text-sm mb-1 text-gray-400">Email</label><input type="text" id="inp_email" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue"></div>
+                            <div><label class="block text-sm mb-1 text-gray-400">No Telepon</label><input type="text" id="inp_phone" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue"></div>
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-1 text-gray-400">Deskripsi Panjang (Tentang Saya)</label>
+                            <textarea id="inp_about" rows="4" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue"></textarea>
+                        </div>
+                        <button onclick="saveProfile()" class="px-6 py-2 bg-green-600 text-white rounded-lg font-medium flex items-center gap-2 hover:bg-green-700"><i data-lucide="save"></i> Simpan Perubahan</button>
+                    </div>
+                </section>
+
+                <!-- Tab: Skills -->
+                <section id="tab-skills" class="admin-content hidden">
+                    <h2 class="text-2xl font-bold mb-6">Kelola Skill</h2>
+                    <div class="glass p-6 rounded-2xl mb-6 shadow-xl">
+                        <form onsubmit="addSkill(event)" class="flex flex-wrap gap-4 items-end">
+                            <div class="flex-1 min-w-[200px]"><label class="block text-sm mb-1 text-gray-400">Nama Skill</label><input type="text" id="skill_name" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue" required></div>
+                            <div class="w-32"><label class="block text-sm mb-1 text-gray-400">Persentase (%)</label><input type="number" id="skill_val" min="1" max="100" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue" required></div>
+                            <button type="submit" class="px-4 py-2 bg-accent-blue text-white rounded-lg flex items-center gap-2"><i data-lucide="plus"></i> Tambah</button>
+                        </form>
+                    </div>
+                    <div id="adminSkillsList" class="space-y-3 max-w-2xl"></div>
+                </section>
+
+                <!-- Tab: Projects -->
+                <section id="tab-projects" class="admin-content hidden">
+                    <h2 class="text-2xl font-bold mb-6">Kelola Proyek</h2>
+                    <div class="glass p-6 rounded-2xl mb-6 shadow-xl">
+                        <form onsubmit="addProject(event)" class="space-y-4">
+                            <div><label class="block text-sm mb-1 text-gray-400">Thumbnail URL</label><input type="text" id="proj_img" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue" placeholder="Link Gambar Proyek"></div>
+                            <div><label class="block text-sm mb-1 text-gray-400">Judul Proyek</label><input type="text" id="proj_title" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue" required></div>
+                            <div><label class="block text-sm mb-1 text-gray-400">Deskripsi</label><textarea id="proj_desc" rows="3" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue" required></textarea></div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label class="block text-sm mb-1 text-gray-400">Link Demo</label><input type="text" id="proj_demo" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue"></div>
+                                <div><label class="block text-sm mb-1 text-gray-400">Link Github</label><input type="text" id="proj_github" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue"></div>
+                            </div>
+                            <button type="submit" class="px-4 py-2 bg-accent-blue text-white rounded-lg flex items-center gap-2"><i data-lucide="plus"></i> Tambah Proyek</button>
+                        </form>
+                    </div>
+                    <div id="adminProjectsList" class="grid md:grid-cols-2 gap-4"></div>
+                </section>
+
+                <!-- Tab: Socials -->
+                <section id="tab-socials" class="admin-content hidden">
+                    <h2 class="text-2xl font-bold mb-6">Edit Media Sosial</h2>
+                    <div class="glass p-6 rounded-2xl shadow-xl space-y-4 max-w-2xl">
+                        <div><label class="block text-sm mb-1 text-gray-400">Link WhatsApp</label><input type="text" id="soc_wa" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue"></div>
+                        <div><label class="block text-sm mb-1 text-gray-400">Link Instagram</label><input type="text" id="soc_ig" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue"></div>
+                        <div><label class="block text-sm mb-1 text-gray-400">Link GitHub</label><input type="text" id="soc_gh" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue"></div>
+                        <div><label class="block text-sm mb-1 text-gray-400">Link LinkedIn</label><input type="text" id="soc_li" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue"></div>
+                        <button onclick="saveSocials()" class="px-6 py-2 bg-green-600 text-white rounded-lg font-medium flex items-center gap-2 hover:bg-green-700"><i data-lucide="save"></i> Simpan Media Sosial</button>
+                    </div>
+                </section>
+
+                <!-- Tab: Messages -->
+                <section id="tab-messages" class="admin-content hidden">
+                    <h2 class="text-2xl font-bold mb-6">Pesan Masuk dari Website</h2>
+                    <div id="adminMessagesList" class="space-y-4 max-w-3xl"></div>
+                </section>
+
+                <!-- Tab: Settings -->
+                <section id="tab-settings" class="admin-content hidden">
+                    <h2 class="text-2xl font-bold mb-6">Pengaturan Website</h2>
+                    <div class="glass p-6 rounded-2xl shadow-xl space-y-4 max-w-2xl">
+                        <div>
+                            <label class="block text-sm mb-1 text-gray-400">Teks Footer</label>
+                            <input type="text" id="set_footer" class="w-full p-2 rounded-lg bg-transparent border border-gray-400 focus:outline-none focus:border-accent-blue">
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-gray-700">
+                            <i data-lucide="alert-triangle" class="text-red-500"></i>
+                            <div>
+                                <h4 class="font-bold text-red-500">Reset Data</h4>
+                                <p class="text-sm text-gray-400">Hapus semua perubahan dan kembalikan ke pengaturan awal.</p>
+                            </div>
+                            <button onclick="resetData()" class="ml-auto px-4 py-2 bg-red-500 text-white rounded-lg text-sm hover:bg-red-600">Reset</button>
+                        </div>
+                    </div>
+                    <button onclick="saveSettings()" class="mt-4 px-6 py-2 bg-green-600 text-white rounded-lg font-medium flex items-center gap-2 hover:bg-green-700"><i data-lucide="save"></i> Simpan Pengaturan</button>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ====== TOAST NOTIFICATION ====== -->
+    <div id="toast" class="fixed bottom-10 right-10 bg-accent-blue text-white px-6 py-3 rounded-lg shadow-2xl opacity-0 translate-y-10 transition-all duration-300 z-[80] pointer-events-none flex items-center gap-2">
+        <i data-lucide="check-circle"></i> <span id="toastMsg">Berhasil!</span>
+    </div>
+
+    <script>
+        // ========== STATE MANAGEMENT (Simulasi Database via LocalStorage) ==========
+        const defaultDB = {
+            profile: {
+                name: "M. IZZUL HAQ R.",
+                subtitle: "Welcome to My Personal Portfolio",
+                desc: "Web Developer & UI/UX Enthusiast",
+                job: "Web Developer",
+                address: "Indonesia",
+                email: "izzul@haq.com",
+                phone: "+62 123 4567",
+                about: "Saya adalah seorang Web Developer yang berfokus pada pembuatan aplikasi web modern, cepat, dan elegan. Saya memiliki passion dalam mengubah ide menjadi produk digital yang nyata.",
+                heroImg: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200&auto=format&fit=crop",
+                aboutImg: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=400&auto=format&fit=crop"
+            },
+            skills: [
+                { name: "HTML & CSS", val: 95 },
+                { name: "JavaScript", val: 85 },
+                { name: "PHP & Laravel", val: 80 },
+                { name: "React & Next.js", val: 75 }
+            ],
+            projects: [
+                { title: "E-Commerce App", desc: "Aplikasi toko online dengan keranjang belanja dan pembayaran.", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=400&auto=format&fit=crop", demo: "#", github: "#" },
+                { title: "Company Profile", desc: "Website profil perusahaan dengan CMS custom.", img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?q=80&w=400&auto=format&fit=crop", demo: "#", github: "#" }
+            ],
+            messages: [],
+            socials: {
+                wa: "https://wa.me/6281234567",
+                ig: "https://instagram.com/",
+                gh: "https://github.com/",
+                li: "https://linkedin.com/"
+            },
+            settings: {
+                footer: "© 2026 M. IZZUL HAQ R. All rights reserved."
+            }
+        };
+
+        let DB = JSON.parse(localStorage.getItem('izzul_portfolio_db')) || defaultDB;
+        const saveDB = () => localStorage.setItem('izzul_portfolio_db', JSON.stringify(DB));
+
+        // ========== PUBLIC SITE RENDERING ==========
+        function renderPublic() {
+            // Hero
+            document.getElementById('navBrand').innerText = DB.profile.name;
+            document.getElementById('heroName').innerText = DB.profile.name;
+            document.getElementById('heroSubtitle').innerText = DB.profile.subtitle;
+            document.getElementById('heroDesc').innerText = DB.profile.desc;
+            document.getElementById('heroImg').src = DB.profile.heroImg || defaultDB.profile.heroImg;
+            
+            // About
+            document.getElementById('aboutDesc').innerText = DB.profile.about;
+            document.getElementById('aboutJob').innerText = DB.profile.job;
+            document.getElementById('aboutAddress').innerText = DB.profile.address;
+            document.getElementById('aboutEmail').innerText = DB.profile.email;
+            document.getElementById('aboutPhone').innerText = DB.profile.phone;
+            document.getElementById('aboutImg').src = DB.profile.aboutImg || defaultDB.profile.aboutImg;
+
+            // Skills
+            document.getElementById('skillsContainer').innerHTML = DB.skills.map(s => `
+                <div class="reveal">
+                    <div class="flex justify-between mb-2 text-sm font-medium">
+                        <span>${s.name}</span>
+                        <span>${s.val}%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
+                        <div class="skill-bar bg-gradient-to-r from-accent-blue to-blue-400 h-2.5 rounded-full" data-val="${s.val}"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Projects
+            document.getElementById('projectsContainer').innerHTML = DB.projects.map(p => `
+                <div class="reveal glass p-6 rounded-2xl hover:shadow-accent-blue/20 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 flex flex-col">
+                    <div class="w-full h-40 rounded-xl mb-4 overflow-hidden border border-white/5">
+                        <img src="${p.img || 'https://via.placeholder.com/400x200'}" alt="${p.title}" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">${p.title}</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 flex-grow">${p.desc}</p>
+                    <div class="flex gap-3 mt-auto">
+                        <a href="${p.demo}" target="_blank" class="text-xs px-3 py-1.5 bg-accent-blue/10 text-accent-blue rounded-full flex items-center gap-1 hover:bg-accent-blue hover:text-white transition"><i data-lucide="external-link" class="w-3 h-3"></i> Demo</a>
+                        <a href="${p.github}" target="_blank" class="text-xs px-3 py-1.5 bg-gray-500/10 text-gray-400 rounded-full flex items-center gap-1 hover:bg-gray-500 hover:text-white transition"><i data-lucide="github" class="w-3 h-3"></i> Code</a>
+                    </div>
+                </div>
+            `).join('');
+
+            // Socials
+            document.getElementById('socialLinks').innerHTML = `
+                <a href="${DB.socials.wa}" target="_blank" class="glass p-4 rounded-xl flex items-center gap-3 hover:bg-accent-blue hover:text-white transition group">
+                    <i data-lucide="message-circle" class="w-5 h-5 text-accent-blue group-hover:text-white"></i> <span class="font-medium">WhatsApp</span>
+                </a>
+                <a href="${DB.socials.ig}" target="_blank" class="glass p-4 rounded-xl flex items-center gap-3 hover:bg-accent-blue hover:text-white transition group">
+                    <i data-lucide="instagram" class="w-5 h-5 text-accent-blue group-hover:text-white"></i> <span class="font-medium">Instagram</span>
+                </a>
+                <a href="${DB.socials.gh}" target="_blank" class="glass p-4 rounded-xl flex items-center gap-3 hover:bg-accent-blue hover:text-white transition group">
+                    <i data-lucide="github" class="w-5 h-5 text-accent-blue group-hover:text-white"></i> <span class="font-medium">GitHub</span>
+                </a>
+                <a href="${DB.socials.li}" target="_blank" class="glass p-4 rounded-xl flex items-center gap-3 hover:bg-accent-blue hover:text-white transition group">
+                    <i data-lucide="linkedin" class="w-5 h-5 text-accent-blue group-hover:text-white"></i> <span class="font-medium">LinkedIn</span>
+                </a>
+            `;
+
+            // Settings
+            document.getElementById('footerText').innerText = DB.settings.footer;
+
+            lucide.createIcons();
+            initRevealAnimations();
+        }
+
+        // ========== ADMIN AUTH ==========
+        function toggleAdminLogin(show) {
+            const modal = document.getElementById('loginModal');
+            if (show) modal.classList.replace('hidden', 'flex');
+            else modal.classList.replace('flex', 'hidden');
+        }
+
+        function login(e) {
+            e.preventDefault();
+            const pass = document.getElementById('passInput').value;
+            if (pass === 'admin123') {
+                localStorage.setItem('izzul_admin_logged_in', 'true');
+                toggleAdminLogin(false);
+                openAdminPanel();
+                showToast('Selamat Datang Admin!');
+            } else {
+                document.getElementById('errLogin').classList.remove('hidden');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('izzul_admin_logged_in');
+            document.getElementById('adminPanel').classList.add('hidden');
+            showToast('Anda telah keluar.');
+        }
+
+        function openAdminPanel() {
+            document.getElementById('adminPanel').classList.remove('hidden');
+            renderAdmin();
+            switchTab('profile');
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.admin-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+        }
+
+        // ========== ADMIN RENDERING ==========
+        function renderAdmin() {
+            // Profile Form
+            document.getElementById('inp_name').value = DB.profile.name;
+            document.getElementById('inp_subtitle').value = DB.profile.subtitle;
+            document.getElementById('inp_desc').value = DB.profile.desc;
+            document.getElementById('inp_job').value = DB.profile.job;
+            document.getElementById('inp_address').value = DB.profile.address;
+            document.getElementById('inp_email').value = DB.profile.email;
+            document.getElementById('inp_phone').value = DB.profile.phone;
+            document.getElementById('inp_about').value = DB.profile.about;
+            
+            // Image Previews & Inputs
+            document.getElementById('inp_heroImg').value = DB.profile.heroImg;
+            document.getElementById('prev_heroImg').src = DB.profile.heroImg;
+            document.getElementById('inp_aboutImg').value = DB.profile.aboutImg;
+            document.getElementById('prev_aboutImg').src = DB.profile.aboutImg;
+
+            // Skills List
+            document.getElementById('adminSkillsList').innerHTML = DB.skills.map((s, i) => `
+                <div class="glass p-4 rounded-xl flex justify-between items-center shadow-md">
+                    <div><span class="font-medium">${s.name}</span> <span class="text-sm text-gray-400">(${s.val}%)</span></div>
+                    <button onclick="deleteSkill(${i})" class="text-red-500 hover:bg-red-500/10 p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+            `).join('');
+
+            // Projects List
+            document.getElementById('adminProjectsList').innerHTML = DB.projects.map((p, i) => `
+                <div class="glass p-4 rounded-xl shadow-md">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex gap-3">
+                            <img src="${p.img}" class="w-16 h-16 rounded-lg object-cover">
+                            <div>
+                                <h4 class="font-bold">${p.title}</h4>
+                                <p class="text-sm text-gray-400 line-clamp-2">${p.desc}</p>
+                            </div>
+                        </div>
+                        <button onclick="deleteProject(${i})" class="text-red-500 hover:bg-red-500/10 p-1 rounded"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Socials Form
+            document.getElementById('soc_wa').value = DB.socials.wa;
+            document.getElementById('soc_ig').value = DB.socials.ig;
+            document.getElementById('soc_gh').value = DB.socials.gh;
+            document.getElementById('soc_li').value = DB.socials.li;
+
+            // Settings Form
+            document.getElementById('set_footer').value = DB.settings.footer;
+
+            // Messages List
+            const msgBox = document.getElementById('adminMessagesList');
+            if (DB.messages.length === 0) {
+                msgBox.innerHTML = `<div class="glass p-8 rounded-xl text-center text-gray-400">Belum ada pesan masuk.</div>`;
+            } else {
+                msgBox.innerHTML = DB.messages.map((m, i) => `
+                    <div class="glass p-5 rounded-xl shadow-md flex justify-between gap-4">
+                        <div>
+                            <h4 class="font-bold text-accent-blue">${m.name}</h4>
+                            <p class="text-xs text-gray-400 mb-2">${m.email}</p>
+                            <p class="text-sm">${m.message}</p>
+                        </div>
+                        <button onclick="deleteMessage(${i})" class="text-red-500 h-fit hover:bg-red-500/10 p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                `).reverse().join('');
+            }
+            lucide.createIcons();
+        }
+
+        // ========== CRUD ACTIONS ==========
+        function saveProfile() {
+            DB.profile.name = document.getElementById('inp_name').value;
+            DB.profile.subtitle = document.getElementById('inp_subtitle').value;
+            DB.profile.desc = document.getElementById('inp_desc').value;
+            DB.profile.job = document.getElementById('inp_job').value;
+            DB.profile.address = document.getElementById('inp_address').value;
+            DB.profile.email = document.getElementById('inp_email').value;
+            DB.profile.phone = document.getElementById('inp_phone').value;
+            DB.profile.about = document.getElementById('inp_about').value;
+            DB.profile.heroImg = document.getElementById('inp_heroImg').value || defaultDB.profile.heroImg;
+            DB.profile.aboutImg = document.getElementById('inp_aboutImg').value || defaultDB.profile.aboutImg;
+            saveDB();
+            renderPublic();
+            showToast('Profil & Foto berhasil disimpan!');
+        }
+
+        function addSkill(e) {
+            e.preventDefault();
+            DB.skills.push({
+                name: document.getElementById('skill_name').value,
+                val: parseInt(document.getElementById('skill_val').value)
+            });
+            saveDB();
+            renderAdmin();
+            renderPublic();
+            e.target.reset();
+            showToast('Skill ditambahkan!');
+        }
+        function deleteSkill(i) { DB.skills.splice(i, 1); saveDB(); renderAdmin(); renderPublic(); showToast('Skill dihapus!'); }
+
+        function addProject(e) {
+            e.preventDefault();
+            DB.projects.push({
+                title: document.getElementById('proj_title').value,
+                desc: document.getElementById('proj_desc').value,
+                img: document.getElementById('proj_img').value || "https://via.placeholder.com/400x200",
+                demo: document.getElementById('proj_demo').value || "#",
+                github: document.getElementById('proj_github').value || "#"
+            });
+            saveDB();
+            renderAdmin();
+            renderPublic();
+            e.target.reset();
+            showToast('Proyek ditambahkan!');
+        }
+        function deleteProject(i) { DB.projects.splice(i, 1); saveDB(); renderAdmin(); renderPublic(); showToast('Proyek dihapus!'); }
+
+        function saveSocials() {
+            DB.socials.wa = document.getElementById('soc_wa').value;
+            DB.socials.ig = document.getElementById('soc_ig').value;
+            DB.socials.gh = document.getElementById('soc_gh').value;
+            DB.socials.li = document.getElementById('soc_li').value;
+            saveDB();
+            renderPublic();
+            showToast('Media Sosial disimpan!');
+        }
+
+        function saveSettings() {
+            DB.settings.footer = document.getElementById('set_footer').value;
+            saveDB();
+            renderPublic();
+            showToast('Pengaturan disimpan!');
+        }
+
+        function deleteMessage(i) { DB.messages.splice(i, 1); saveDB(); renderAdmin(); showToast('Pesan dihapus!'); }
+
+        function resetData() {
+            if(confirm('Apakah Anda yakin ingin mereset semua data ke awal?')) {
+                localStorage.removeItem('izzul_portfolio_db');
+                DB = defaultDB;
+                saveDB();
+                renderPublic();
+                renderAdmin();
+                showToast('Data berhasil direset!');
+            }
+        }
+
+        // ========== FORM KONTAK PUBLIK ==========
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            DB.messages.push({
+                name: document.getElementById('cName').value,
+                email: document.getElementById('cEmail').value,
+                message: document.getElementById('cMsg').value
+            });
+            saveDB();
+            e.target.reset();
+            showToast('Pesan terkirim! Admin akan melihatnya di Dashboard.');
+        });
+
+        // ========== UTILITIES & ANIMATIONS ==========
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('izzul_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('opacity-0', 'translate-y-10');
+            setTimeout(() => toast.classList.add('opacity-0', 'translate-y-10'), 3000);
+        }
+
+        // Scroll Progress & Reveal
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById('scrollProgress').style.width = (winScroll / height) * 100 + "%";
+        });
+
+        function initRevealAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        if (entry.target.querySelector('.skill-bar')) {
+                            const bar = entry.target.querySelector('.skill-bar');
+                            bar.style.width = bar.dataset.val + '%';
+                        }
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        // Live Preview for Images in Admin
+        document.getElementById('inp_heroImg').addEventListener('input', (e) => {
+            document.getElementById('prev_heroImg').src = e.target.value || 'https://via.placeholder.com/150';
+        });
+        document.getElementById('inp_aboutImg').addEventListener('input', (e) => {
+            document.getElementById('prev_aboutImg').src = e.target.value || 'https://via.placeholder.com/400x400';
+        });
+
+        // INIT ON LOAD
+        window.onload = () => {
+            if (localStorage.getItem('izzul_theme') === 'light') document.documentElement.classList.remove('dark');
+            renderPublic();
+            lucide.createIcons();
+            initRevealAnimations();
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => document.getElementById('loader').style.display = 'none', 500);
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
